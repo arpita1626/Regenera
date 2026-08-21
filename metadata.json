@@ -1,0 +1,8 @@
+{
+  "name": "Regenerative Tourism Impact Ledger",
+  "description": "A modern web platform helping tourists choose lower-impact tourism options and helping local authorities track regenerative revenue and conservation impact.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
