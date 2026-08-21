@@ -1,14 +1,16 @@
 import React from 'react';
 import { Hero } from '../components/Hero';
 import { Stats } from '../components/Stats';
+import { WhereToVisitSection } from '../components/recommendations/WhereToVisitSection';
+import { ExploreOdishaSection } from '../components/map/ExploreOdishaSection';
 import { HowItWorks } from '../components/HowItWorks';
 import { FeaturedDestinations } from '../components/FeaturedDestinations';
 import { CommunityImpact } from '../components/CommunityImpact';
 import { VerificationSection } from '../components/VerificationSection';
 
 export const Home: React.FC = () => {
-  const scrollToDestinations = () => {
-    const el = document.getElementById('destinations-section');
+  const scrollToRecommendations = () => {
+    const el = document.getElementById('where-to-visit-section');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
@@ -17,21 +19,27 @@ export const Home: React.FC = () => {
   return (
     <div className="w-full">
       {/* 1. Hero Section */}
-      <Hero onExploreClick={scrollToDestinations} />
+      <Hero onExploreClick={scrollToRecommendations} />
 
       {/* 2. Impact Statistics */}
       <Stats />
 
-      {/* 3. How It Works */}
+      {/* 3. Interactive Odisha Tourism Map ("Explore Odisha Responsibly") */}
+      <ExploreOdishaSection />
+
+      {/* 4. "Where Should You Visit?" Smart Recommendations */}
+      <WhereToVisitSection />
+
+      {/* 5. How It Works */}
       <HowItWorks />
 
-      {/* 4. Featured Destinations */}
+      {/* 6. Featured Destinations Registry */}
       <FeaturedDestinations />
 
-      {/* 5. Community Impact */}
+      {/* 7. Community Impact */}
       <CommunityImpact />
 
-      {/* 6. Verification Section */}
+      {/* 8. Verification Section */}
       <VerificationSection />
     </div>
   );

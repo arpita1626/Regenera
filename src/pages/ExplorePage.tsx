@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { Search, Filter, Sparkles, MapPin, ArrowRight, SlidersHorizontal, CheckCircle2, Award, Users } from 'lucide-react';
+import { Search, Filter, Sparkles, MapPin, ArrowRight, SlidersHorizontal, CheckCircle2, Award, Users, Compass, Gauge } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { destinations, Destination } from '../data/mockData';
 import { DestinationModal } from '../components/DestinationModal';
 
@@ -30,6 +31,40 @@ export const ExplorePage: React.FC = () => {
   return (
     <div className="py-12 sm:py-16 bg-stone-50/50 min-h-[85vh]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Smart Recommendations Callout Banner */}
+        <div className="mb-10 bg-gradient-to-r from-nature-900 via-nature-800 to-emerald-950 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
+          <div className="space-y-2 z-10 text-left max-w-2xl">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 px-3 py-1 rounded-full">
+              <Gauge className="w-3.5 h-3.5" />
+              <span>Smart Tourist Flow & Pressure Recommendations</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Where Should You Visit?
+            </h2>
+            <p className="text-stone-300 text-sm leading-relaxed">
+              Discover destinations based on real-time footfall, carrying capacity, community benefit retention, and environmental impact data.
+            </p>
+          </div>
+          <div className="z-10 shrink-0 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <Link
+              to="/map"
+              id="explore-interactive-map-cta"
+              className="inline-flex items-center justify-center gap-2 bg-stone-900/80 hover:bg-stone-900 text-white font-semibold px-5 py-3.5 rounded-2xl border border-emerald-500/40 transition-all shadow-md active:scale-95"
+            >
+              <MapPin className="w-4 h-4 text-emerald-400" />
+              <span>Interactive Odisha Map</span>
+            </Link>
+            <Link
+              to="/where-to-visit"
+              id="explore-smart-recommendation-cta"
+              className="inline-flex items-center justify-center gap-2 bg-emerald-400 hover:bg-emerald-300 text-stone-950 font-bold px-6 py-3.5 rounded-2xl transition-all shadow-md active:scale-95"
+            >
+              <span>Smart Recommendations</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+
         {/* Header */}
         <div className="text-left mb-10">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold text-nature-800 uppercase tracking-widest bg-nature-100 px-3.5 py-1.5 rounded-full mb-3">

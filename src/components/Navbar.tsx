@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Leaf, Menu, X, Compass, BarChart3, Users, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Leaf, Menu, X, Compass, BarChart3, Users, ShieldCheck, ArrowRight, Sparkles, MapPin } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
 interface NavbarProps {
@@ -12,6 +12,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onExploreClick }) => {
 
   const navLinks = [
     { name: 'Home', path: '/', icon: Leaf },
+    { name: 'Odisha Map', path: '/map', icon: MapPin, badge: 'Interactive' },
+    { name: 'Where to Visit?', path: '/where-to-visit', icon: Sparkles, badge: 'Smart Flow' },
     { name: 'Explore', path: '/explore', icon: Compass },
     { name: 'Impact Dashboard', path: '/dashboard', icon: BarChart3 },
     { name: 'Community', path: '/community', icon: Users },
@@ -56,15 +58,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onExploreClick }) => {
                 <Link
                   key={link.name}
                   to={link.path}
-                  id={`nav-link-${link.name.toLowerCase().replace(/\s+/g, '-')}`}
-                  className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+                  id={`nav-link-${link.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
+                  className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium transition-all ${
                     active
                       ? 'bg-nature-50 text-nature-800 font-semibold border border-nature-200/60'
                       : 'text-stone-600 hover:text-stone-900 hover:bg-stone-100/70'
                   }`}
                 >
                   <Icon className={`w-4 h-4 ${active ? 'text-nature-600' : 'text-stone-400'}`} />
-                  {link.name}
+                  <span>{link.name}</span>
+                  {link.badge && (
+                    <span className="text-[9px] font-bold uppercase bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded-full border border-emerald-200">
+                      {link.badge}
+                    </span>
+                  )}
                 </Link>
               );
             })}
@@ -73,12 +80,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onExploreClick }) => {
           {/* Action CTA button */}
           <div className="hidden md:flex items-center gap-3">
             <Link
-              to="/explore"
-              id="nav-cta-explore-destinations"
-              onClick={onExploreClick}
+              to="/where-to-visit"
+              id="nav-cta-recommendations"
               className="inline-flex items-center gap-2 bg-nature-700 hover:bg-nature-800 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-sm hover:shadow-md transition-all active:scale-[0.98]"
             >
-              <span>Explore Destinations</span>
+              <span>Get Recommendations</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -109,28 +115,32 @@ export const Navbar: React.FC<NavbarProps> = ({ onExploreClick }) => {
                 key={link.name}
                 to={link.path}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium transition-colors ${
+                className={`flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium transition-colors ${
                   active
                     ? 'bg-nature-50 text-nature-800 font-semibold border border-nature-200'
                     : 'text-stone-700 hover:bg-stone-100'
                 }`}
               >
-                <Icon className={`w-5 h-5 ${active ? 'text-nature-600' : 'text-stone-400'}`} />
-                <span>{link.name}</span>
+                <div className="flex items-center gap-3">
+                  <Icon className={`w-5 h-5 ${active ? 'text-nature-600' : 'text-stone-400'}`} />
+                  <span>{link.name}</span>
+                </div>
+                {link.badge && (
+                  <span className="text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full border border-emerald-200">
+                    {link.badge}
+                  </span>
+                )}
               </Link>
             );
           })}
 
           <div className="pt-3">
             <Link
-              to="/explore"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                if (onExploreClick) onExploreClick();
-              }}
+              to="/where-to-visit"
+              onClick={() => setMobileMenuOpen(false)}
               className="w-full flex items-center justify-center gap-2 bg-nature-700 hover:bg-nature-800 text-white px-5 py-3 rounded-xl font-semibold text-center transition-all shadow-sm"
             >
-              <span>Explore Destinations</span>
+              <span>Get Recommendations</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
